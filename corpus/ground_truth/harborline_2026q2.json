@@ -1,0 +1,137 @@
+{
+  "doc_id": "harborline_2026q2",
+  "fund_name": "Harborline Industrial Partners II",
+  "report_date": "2026-06-30",
+  "layout": "table_a",
+  "true_total_value_usd": 655900000.0,
+  "stated_total_value_usd": 663400000.0,
+  "assets": [
+    {
+      "asset_name": "Keystone Distribution Park",
+      "asset_type": "industrial",
+      "address": "3840 Commerce Street",
+      "city": "Houston",
+      "state": "TX",
+      "size_sqft": 186000.0,
+      "value_usd": 48400000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Willow Logistics Center",
+      "asset_type": "industrial",
+      "address": "1020 Pine Street",
+      "city": "Houston",
+      "state": "TX",
+      "size_sqft": 464000.0,
+      "value_usd": 24600000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Canyon Distribution Park",
+      "asset_type": "industrial",
+      "address": "6000 Central Avenue",
+      "city": "New Orleans",
+      "state": "LA",
+      "size_sqft": 587000.0,
+      "value_usd": 66599999.99999999,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Desert Willow Logistics Center",
+      "asset_type": "industrial",
+      "address": "1570 Main Street",
+      "city": "Tampa",
+      "state": "FL",
+      "size_sqft": 250000.0,
+      "value_usd": 60900000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Foundry Distribution Park",
+      "asset_type": "industrial",
+      "address": "3910 Main Street",
+      "city": "Miami",
+      "state": "FL",
+      "size_sqft": 578000.0,
+      "value_usd": 25900000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Pelican Logistics Center",
+      "asset_type": "industrial",
+      "address": "8050 River Road",
+      "city": "Savannah",
+      "state": "GA",
+      "size_sqft": 522000.0,
+      "value_usd": 65700000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Northstar Commerce Center",
+      "asset_type": "industrial",
+      "address": "930 Lake Street",
+      "city": "Charleston",
+      "state": "SC",
+      "size_sqft": 746000.0,
+      "value_usd": 41100000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Redwood Commerce Center",
+      "asset_type": "industrial",
+      "address": "1300 Pine Street",
+      "city": "Jacksonville",
+      "state": "FL",
+      "size_sqft": 366000.0,
+      "value_usd": 74200000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Union Distribution Park",
+      "asset_type": "industrial",
+      "address": "7920 River Road",
+      "city": "Mobile",
+      "state": "AL",
+      "size_sqft": 466000.0,
+      "value_usd": 89900000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Hudson Industrial Park",
+      "asset_type": "industrial",
+      "address": "9770 Park Avenue",
+      "city": "Corpus Christi",
+      "state": "TX",
+      "size_sqft": 492000.0,
+      "value_usd": 62700000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Foundry Industrial Park",
+      "asset_type": "industrial",
+      "address": "330 Grand Avenue",
+      "city": "Atlanta",
+      "state": "GA",
+      "size_sqft": 439000.0,
+      "value_usd": 39900000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Meridian Logistics Center",
+      "asset_type": "industrial",
+      "address": "1420 Ocean Avenue",
+      "city": "Dallas",
+      "state": "TX",
+      "size_sqft": 314000.0,
+      "value_usd": 56000000.0,
+      "ownership_pct": 90.0
+    }
+  ],
+  "expected": {
+    "doc_flags": [
+      "total_mismatch"
+    ],
+    "asset_flags": {},
+    "review_assets": []
+  }
+}

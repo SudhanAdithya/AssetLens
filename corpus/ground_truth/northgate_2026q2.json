@@ -1,0 +1,139 @@
+{
+  "doc_id": "northgate_2026q2",
+  "fund_name": "Northgate Core Office Fund",
+  "report_date": "2026-06-30",
+  "layout": "table_b",
+  "true_total_value_usd": 3492100000.0,
+  "stated_total_value_usd": 3492100000.0,
+  "assets": [
+    {
+      "asset_name": "Desert Willow Center",
+      "asset_type": "office",
+      "address": "8350 Ocean Avenue",
+      "city": "New York",
+      "state": "NY",
+      "size_sqft": 805000.0,
+      "value_usd": 289100000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Desert Willow Plaza",
+      "asset_type": "office",
+      "address": "380 Park Avenue",
+      "city": "Boston",
+      "state": "MA",
+      "size_sqft": 543000.0,
+      "value_usd": 246300000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Cascade Plaza",
+      "asset_type": "office",
+      "address": "8370 Congress Avenue",
+      "city": "Philadelphia",
+      "state": "PA",
+      "size_sqft": 1156000.0,
+      "value_usd": 309300000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Ridge Plaza",
+      "asset_type": "office",
+      "address": "2190 Washington Street",
+      "city": "Chicago",
+      "state": "IL",
+      "size_sqft": 659000.0,
+      "value_usd": 96800000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Harbor Place",
+      "asset_type": "retail",
+      "address": "960 Main Street",
+      "city": "Minneapolis",
+      "state": "MN",
+      "size_sqft": 531000.0,
+      "value_usd": 387300000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Granite Place",
+      "asset_type": "retail",
+      "address": "3500 Industrial Boulevard",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "size_sqft": 623000.0,
+      "value_usd": 380000000.0,
+      "ownership_pct": 51.0
+    },
+    {
+      "asset_name": "Ironwood Place",
+      "asset_type": "retail",
+      "address": "1720 Camelback Road",
+      "city": "Columbus",
+      "state": "OH",
+      "size_sqft": 1146000.0,
+      "value_usd": 204500000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Bayou Plaza",
+      "asset_type": "retail",
+      "address": "1590 Washington Street",
+      "city": "Washington",
+      "state": "DC",
+      "size_sqft": 655000.0,
+      "value_usd": 272700000.0,
+      "ownership_pct": 51.0
+    },
+    {
+      "asset_name": "Hudson Plaza",
+      "asset_type": "office",
+      "address": "8280 Main Street",
+      "city": "Baltimore",
+      "state": "MD",
+      "size_sqft": 314000.0,
+      "value_usd": 257500000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Juniper Place",
+      "asset_type": "office",
+      "address": "380 Park Avenue",
+      "city": "Hartford",
+      "state": "CT",
+      "size_sqft": 379000.0,
+      "value_usd": 415200000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Lakeshore Plaza",
+      "asset_type": "retail",
+      "address": "4390 Market Street",
+      "city": "Newark",
+      "state": "NJ",
+      "size_sqft": 513000.0,
+      "value_usd": 334900000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Hudson Place",
+      "asset_type": "retail",
+      "address": "4400 Market Street",
+      "city": "Cleveland",
+      "state": "OH",
+      "size_sqft": 1011000.0,
+      "value_usd": 298500000.0,
+      "ownership_pct": 80.0
+    }
+  ],
+  "expected": {
+    "doc_flags": [],
+    "asset_flags": {
+      "Granite Place": [
+        "city_fuzzy_match"
+      ]
+    },
+    "review_assets": []
+  }
+}

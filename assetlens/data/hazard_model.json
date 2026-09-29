@@ -1,0 +1,59 @@
+{
+  "_note": "ILLUSTRATIVE v0 hazard model for demonstration only. Bands come from simple distance and state rules, and damage ratios are round placeholder numbers. Replace with FEMA National Risk Index and published vulnerability curves before any real use.",
+  "hurricane_coast": [
+    [25.90, -97.50], [27.80, -97.39], [29.30, -94.80], [29.88, -93.93], [29.80, -93.33],
+    [29.24, -90.00], [30.00, -89.60], [30.40, -88.89], [30.40, -88.00], [30.35, -87.20],
+    [30.16, -85.66], [29.72, -84.98], [29.14, -83.03], [27.77, -82.63], [26.45, -81.95],
+    [26.14, -81.79], [24.55, -81.78], [25.76, -80.13], [26.12, -80.10], [26.71, -80.03],
+    [28.39, -80.60], [29.21, -81.00], [30.29, -81.39], [32.03, -80.90], [32.75, -79.87],
+    [33.69, -78.89], [34.21, -77.80], [35.25, -75.53], [36.85, -76.29], [37.00, -76.00],
+    [38.34, -75.08], [39.36, -74.42], [40.57, -73.98], [40.75, -73.00], [41.70, -71.40],
+    [42.36, -71.02], [43.07, -70.71]
+  ],
+  "pacific_coast": [
+    [32.72, -117.17], [33.60, -117.90], [33.90, -118.40], [34.40, -119.70], [37.78, -122.50],
+    [37.80, -122.30], [38.30, -123.05], [46.19, -123.83], [47.60, -122.35]
+  ],
+  "hurricane_bands_km": {"high": 80, "medium": 220},
+  "flood_bands_km": {"high": 30, "medium": 100},
+  "floodplain_cities": ["New Orleans, LA", "Houston, TX", "Sacramento, CA", "Miami, FL", "Memphis, TN", "Baton Rouge, LA"],
+  "wildfire_state_bands": {
+    "CA": "high",
+    "OR": "medium", "WA": "medium", "CO": "medium", "NM": "medium", "AZ": "medium",
+    "NV": "medium", "UT": "medium", "ID": "medium", "MT": "medium", "TX": "medium", "OK": "medium"
+  },
+  "damage_ratios": {
+    "hurricane": {"low": 0.0, "medium": 0.04, "high": 0.12},
+    "flood": {"low": 0.0, "medium": 0.03, "high": 0.10},
+    "wildfire": {"low": 0.0, "medium": 0.03, "high": 0.15}
+  },
+  "scenarios": [
+    {
+      "id": "gulf_landfall_houston",
+      "name": "Gulf landfall near Houston",
+      "hazard": "hurricane",
+      "description": "Illustrative major hurricane track making landfall near Galveston and moving north through Houston.",
+      "track": [[25.5, -93.0], [27.5, -94.3], [29.3, -94.9], [30.5, -95.4], [32.0, -95.2]],
+      "zones": [{"name": "hurricane force winds", "radius_km": 90, "damage_ratio": 0.15},
+                {"name": "tropical storm winds", "radius_km": 260, "damage_ratio": 0.03}]
+    },
+    {
+      "id": "florida_gulf_coast",
+      "name": "Florida Gulf coast landfall",
+      "hazard": "hurricane",
+      "description": "Illustrative major hurricane track along the Florida Gulf coast, landfall near Tampa Bay, exiting near Jacksonville.",
+      "track": [[24.0, -84.5], [26.0, -83.5], [27.8, -82.7], [28.8, -81.6], [30.2, -81.2]],
+      "zones": [{"name": "hurricane force winds", "radius_km": 90, "damage_ratio": 0.15},
+                {"name": "tropical storm winds", "radius_km": 260, "damage_ratio": 0.03}]
+    },
+    {
+      "id": "north_bay_wildfire",
+      "name": "North Bay wildfire complex",
+      "hazard": "wildfire",
+      "description": "Illustrative wildfire perimeter around Santa Rosa, California.",
+      "track": [[38.50, -122.65]],
+      "zones": [{"name": "fire perimeter", "radius_km": 25, "damage_ratio": 0.25},
+                {"name": "smoke and evacuation zone", "radius_km": 70, "damage_ratio": 0.01}]
+    }
+  ]
+}
