@@ -1,12 +1,19 @@
 # AssetLens
 
+[![ci](https://github.com/SudhanAdithya/AssetLens/actions/workflows/ci.yml/badge.svg)](https://github.com/SudhanAdithya/AssetLens/actions/workflows/ci.yml)
+
 AssetLens turns private real estate fund reports into a clean, cited register of real assets, then scores that register for physical risk exposure.
 
 Physical risk tools usually expect a ready list of asset addresses. For private funds that list is buried in quarterly reports and investor letters, in a different layout for every manager. AssetLens builds it automatically: every extracted value keeps the page and exact text it came from, records that fail checks go to a review queue, and the finished register feeds exposure reports, stress losses and event scenarios.
 
 ## Quickstart
 
+Requires Python 3.12 and Node 20.
+
 ```bash
+git clone https://github.com/SudhanAdithya/AssetLens.git
+cd AssetLens
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m assetlens.cli generate      # synthetic fund reports + ground truth in corpus/
 python -m assetlens.cli ingest        # run the pipeline, store results in var/assetlens.db
@@ -17,6 +24,31 @@ python -m assetlens.cli serve         # open http://127.0.0.1:8000
 ```
 
 For frontend development, run `npm run dev` inside `web/` while the API is running; Vite proxies `/api` to port 8000. On a fresh start the API builds and ingests the corpus itself if the database is empty.
+
+## Configuration
+
+All settings are environment variables; `.env.example` lists them with defaults. The app does not read `.env` on its own, so load it into your shell first:
+
+```bash
+cp .env.example .env
+set -a && source .env && set +a
+```
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `ASSETLENS_LLM` | `heuristic` | Extractor: `heuristic`, `gemini`, `groq`, `openrouter`, `ollama` |
+| `ASSETLENS_LLM_MODEL` | provider default | Override the LLM model name |
+| `ASSETLENS_ONLINE_GEOCODE` | `0` | Set to `1` to use the free US Census geocoder |
+| `ASSETLENS_DB` | `var/assetlens.db` | SQLite file for the register |
+| `SEC_USER_AGENT` | none | Required by SEC EDGAR for the public filing downloader |
+
+## Tests
+
+```bash
+pytest -q
+```
+
+CI runs the test suite, the evaluation and the web build on every push and pull request.
 
 ## How it works
 
