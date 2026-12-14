@@ -1,0 +1,129 @@
+{
+  "doc_id": "prairie_2026q2",
+  "fund_name": "Prairie Industrial Income Fund",
+  "report_date": "2026-06-30",
+  "layout": "narrative",
+  "file": "prairie_2026q2.pdf",
+  "scanned": true,
+  "suite": "extended",
+  "true_total_value_usd": 384300000.0,
+  "stated_total_value_usd": 384300000.0,
+  "stated_asset_count": 10,
+  "assets": [
+    {
+      "asset_name": "Ridge Industrial Center",
+      "asset_type": "industrial",
+      "address": "7790 Ocean Avenue",
+      "city": "Louisville",
+      "state": "KY",
+      "size_sqft": 268000.0,
+      "value_usd": 48400000.0,
+      "ownership_pct": 100.0,
+      "zip": "40313"
+    },
+    {
+      "asset_name": "Hudson Logistics Park",
+      "asset_type": "industrial",
+      "address": "6610 Harbor Road",
+      "city": "Memphis",
+      "state": "TN",
+      "size_sqft": 840000.0,
+      "value_usd": 52000000.0,
+      "ownership_pct": 51.0,
+      "zip": "37105"
+    },
+    {
+      "asset_name": "Oakmont Logistics Park",
+      "asset_type": "industrial",
+      "address": "4270 Camelback Road",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "size_sqft": 975000.0,
+      "value_usd": 29700000.0,
+      "ownership_pct": 80.0,
+      "zip": "73997"
+    },
+    {
+      "asset_name": "Ironwood Distribution Center",
+      "asset_type": "industrial",
+      "address": "8370 River Road",
+      "city": "Tulsa",
+      "state": "OK",
+      "size_sqft": 279000.0,
+      "value_usd": 14100000.0,
+      "ownership_pct": 100.0,
+      "zip": "73894"
+    },
+    {
+      "asset_name": "Seaport Distribution Center",
+      "asset_type": "industrial",
+      "address": "6800 Congress Avenue",
+      "city": "Wichita",
+      "state": "KS",
+      "size_sqft": 636000.0,
+      "value_usd": 67000000.0,
+      "ownership_pct": 90.0,
+      "zip": "67679"
+    },
+    {
+      "asset_name": "Riverside Distribution Center",
+      "asset_type": "industrial",
+      "address": "2480 River Road",
+      "city": "Little Rock",
+      "state": "AR",
+      "size_sqft": 623000.0,
+      "value_usd": 58800000.0,
+      "ownership_pct": 90.0,
+      "zip": "72647"
+    },
+    {
+      "asset_name": "Union Distribution Center",
+      "asset_type": "industrial",
+      "address": "1920 Washington Street",
+      "city": "Lincoln",
+      "state": "NE",
+      "size_sqft": 233000.0,
+      "value_usd": 29200000.0,
+      "ownership_pct": 90.0,
+      "zip": "68396"
+    },
+    {
+      "asset_name": "Granite Logistics Park",
+      "asset_type": "industrial",
+      "address": "6510 River Road",
+      "city": "Fort Wayne",
+      "state": "IN",
+      "size_sqft": 854000.0,
+      "value_usd": 26500000.0,
+      "ownership_pct": 100.0,
+      "zip": "46375"
+    },
+    {
+      "asset_name": "Northstar Industrial Center",
+      "asset_type": "industrial",
+      "address": "6170 Commerce Street",
+      "city": "Dayton",
+      "state": "OH",
+      "size_sqft": 460000.0,
+      "value_usd": 22500000.0,
+      "ownership_pct": 90.0,
+      "zip": "45779"
+    },
+    {
+      "asset_name": "Ironwood Logistics Park",
+      "asset_type": "industrial",
+      "address": "850 Broadway",
+      "city": "Lexington",
+      "state": "KY",
+      "size_sqft": 961000.0,
+      "value_usd": 36100000.0,
+      "ownership_pct": 100.0,
+      "zip": "40435"
+    }
+  ],
+  "expected": {
+    "doc_flags": [],
+    "asset_flags": {},
+    "review_assets": []
+  }
+}

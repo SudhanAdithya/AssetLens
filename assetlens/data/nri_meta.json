@@ -1,0 +1,153 @@
+{
+  "_note": "FEMA National Risk Index v1.20 (NRI_VER 'December 2025'), county table. nri_counties_v120.csv holds FEMA's hazard type Risk Index ratings (HRCN_RISKR, IFLD_RISKR, CFLD_RISKR, WFIR_RISKR) as one letter codes and each county's expected annual building loss rate (<HZ>_EALB / <HZ>_EXPB) as code = round(10 * (log10(rate) + 8)). loss_rate_by_rating is sum(EALB)/sum(EXPB) over all 3,232 NRI counties sharing a rating, for reference. Public domain US government data.",
+  "source_url": "https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip",
+  "publication_id": "v120:587c5774b50eb880ea93e13f60aec8e9",
+  "retrieved": "2026-12-13",
+  "codes": {
+    "V": "Very High",
+    "H": "Relatively High",
+    "M": "Relatively Moderate",
+    "L": "Relatively Low",
+    "v": "Very Low",
+    "0": "No Rating",
+    "-": "Not Applicable",
+    "?": "Insufficient Data"
+  },
+  "nri_fields": {
+    "hurricane": "HRCN",
+    "inland_flood": "IFLD",
+    "coastal_flood": "CFLD",
+    "wildfire": "WFIR"
+  },
+  "loss_rate_by_rating": {
+    "hurricane": {
+      "Relatively Low": {
+        "counties": 553,
+        "loss_rate": 2.918164907183188e-05
+      },
+      "Very High": {
+        "counties": 47,
+        "loss_rate": 0.001453005468186384
+      },
+      "Very Low": {
+        "counties": 1234,
+        "loss_rate": 1.3933091407778648e-06
+      },
+      "Relatively Moderate": {
+        "counties": 278,
+        "loss_rate": 0.00014174893043909009
+      },
+      "Relatively High": {
+        "counties": 118,
+        "loss_rate": 0.0003915397762368564
+      },
+      "Not Applicable": {
+        "counties": 747,
+        "loss_rate": null
+      },
+      "No Rating": {
+        "counties": 167,
+        "loss_rate": 0
+      },
+      "Insufficient Data": {
+        "counties": 88,
+        "loss_rate": 0.002836908783390347
+      }
+    },
+    "inland_flood": {
+      "Relatively Low": {
+        "counties": 1195,
+        "loss_rate": 0.0008171719645187946
+      },
+      "Relatively Moderate": {
+        "counties": 639,
+        "loss_rate": 0.0008464906813973419
+      },
+      "Very Low": {
+        "counties": 1094,
+        "loss_rate": 0.0007031135619913453
+      },
+      "Relatively High": {
+        "counties": 186,
+        "loss_rate": 0.0008412002247729393
+      },
+      "No Rating": {
+        "counties": 4,
+        "loss_rate": null
+      },
+      "Very High": {
+        "counties": 26,
+        "loss_rate": 0.0012491146810573622
+      },
+      "Insufficient Data": {
+        "counties": 88,
+        "loss_rate": 0.0005725046284000704
+      }
+    },
+    "coastal_flood": {
+      "Not Applicable": {
+        "counties": 2644,
+        "loss_rate": null
+      },
+      "Relatively High": {
+        "counties": 60,
+        "loss_rate": 0.0001834176930790796
+      },
+      "Very Low": {
+        "counties": 152,
+        "loss_rate": 5.062449816995619e-06
+      },
+      "No Rating": {
+        "counties": 64,
+        "loss_rate": 0
+      },
+      "Relatively Moderate": {
+        "counties": 109,
+        "loss_rate": 0.00019505261707761104
+      },
+      "Very High": {
+        "counties": 29,
+        "loss_rate": 0.0004297328236056211
+      },
+      "Relatively Low": {
+        "counties": 86,
+        "loss_rate": 3.781384135321248e-05
+      },
+      "Insufficient Data": {
+        "counties": 88,
+        "loss_rate": 2.9701820347814492e-05
+      }
+    },
+    "wildfire": {
+      "Very Low": {
+        "counties": 1993,
+        "loss_rate": 8.465671222426812e-06
+      },
+      "Relatively Moderate": {
+        "counties": 274,
+        "loss_rate": 0.0007068613862088962
+      },
+      "Relatively Low": {
+        "counties": 801,
+        "loss_rate": 0.0001756551017297899
+      },
+      "No Rating": {
+        "counties": 1,
+        "loss_rate": null
+      },
+      "Relatively High": {
+        "counties": 71,
+        "loss_rate": 0.0023183295508176016
+      },
+      "Very High": {
+        "counties": 4,
+        "loss_rate": 0.005136549728226987
+      },
+      "Insufficient Data": {
+        "counties": 88,
+        "loss_rate": null
+      }
+    }
+  },
+  "rate_code": "rate = 10 ** (code / 10 - 8); empty = no modelled loss"
+}

@@ -1,0 +1,140 @@
+{
+  "doc_id": "lakefront_2026q2",
+  "fund_name": "Lakefront Urban Retail Fund",
+  "report_date": "2026-06-30",
+  "layout": "table_a",
+  "file": "lakefront_2026q2.pdf",
+  "scanned": true,
+  "suite": "extended",
+  "true_total_value_usd": 581000000.0,
+  "stated_total_value_usd": 581000000.0,
+  "stated_asset_count": 11,
+  "assets": [
+    {
+      "asset_name": "Keystone Shopping Center",
+      "asset_type": "retail",
+      "address": "4810 Park Avenue",
+      "city": "Milwaukee",
+      "state": "WI",
+      "size_sqft": 438000.0,
+      "value_usd": 22300000.0,
+      "ownership_pct": 100.0,
+      "zip": "53410"
+    },
+    {
+      "asset_name": "Foundry Commons",
+      "asset_type": "retail",
+      "address": "7910 Lake Street",
+      "city": "Madison",
+      "state": "WI",
+      "size_sqft": 425000.0,
+      "value_usd": 87300000.0,
+      "ownership_pct": 90.0,
+      "zip": "53173"
+    },
+    {
+      "asset_name": "Riverside Shopping Center",
+      "asset_type": "retail",
+      "address": "4560 Market Street",
+      "city": "Detroit",
+      "state": "MI",
+      "size_sqft": 502000.0,
+      "value_usd": 25300000.0,
+      "ownership_pct": 100.0,
+      "zip": "49748"
+    },
+    {
+      "asset_name": "Riverside Commons",
+      "asset_type": "retail",
+      "address": "8850 Lake Street",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "size_sqft": 461000.0,
+      "value_usd": 63400000.0,
+      "ownership_pct": 80.0,
+      "zip": "49214"
+    },
+    {
+      "asset_name": "Cascade Commons",
+      "asset_type": "retail",
+      "address": "9120 Central Avenue",
+      "city": "Indianapolis",
+      "state": "IN",
+      "size_sqft": 513000.0,
+      "value_usd": 49300000.0,
+      "ownership_pct": 90.0,
+      "zip": "46558"
+    },
+    {
+      "asset_name": "Cascade Marketplace",
+      "asset_type": "retail",
+      "address": "4590 Main Street",
+      "city": "Cincinnati",
+      "state": "OH",
+      "size_sqft": 400000.0,
+      "value_usd": 52500000.0,
+      "ownership_pct": 51.0,
+      "zip": "45833"
+    },
+    {
+      "asset_name": "Silverleaf Town Center",
+      "asset_type": "retail",
+      "address": "5330 Camelback Road",
+      "city": "Toledo",
+      "state": "OH",
+      "size_sqft": 126000.0,
+      "value_usd": 80200000.0,
+      "ownership_pct": 100.0,
+      "zip": "45660"
+    },
+    {
+      "asset_name": "Bayou Shopping Center",
+      "asset_type": "retail",
+      "address": "830 Congress Avenue",
+      "city": "St. Louis",
+      "state": "MO",
+      "size_sqft": 336000.0,
+      "value_usd": 41000000.0,
+      "ownership_pct": 51.0,
+      "zip": "63297"
+    },
+    {
+      "asset_name": "Oakmont Commons",
+      "asset_type": "retail",
+      "address": "340 Pine Street",
+      "city": "Kansas City",
+      "state": "MO",
+      "size_sqft": 281000.0,
+      "value_usd": 58200000.0,
+      "ownership_pct": 100.0,
+      "zip": "63762"
+    },
+    {
+      "asset_name": "Canyon Marketplace",
+      "asset_type": "retail",
+      "address": "1440 Ocean Avenue",
+      "city": "Omaha",
+      "state": "NE",
+      "size_sqft": 296000.0,
+      "value_usd": 45300000.0,
+      "ownership_pct": 51.0,
+      "zip": "68130"
+    },
+    {
+      "asset_name": "Tidewater Town Center",
+      "asset_type": "retail",
+      "address": "630 Lake Street",
+      "city": "Des Moines",
+      "state": "IA",
+      "size_sqft": 372000.0,
+      "value_usd": 56200000.0,
+      "ownership_pct": 90.0,
+      "zip": "50157"
+    }
+  ],
+  "expected": {
+    "doc_flags": [],
+    "asset_flags": {},
+    "review_assets": []
+  }
+}

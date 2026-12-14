@@ -1,0 +1,40 @@
+# One command: Postgres with PostGIS plus the app on http://localhost:8000
+#   docker compose up --build
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: assetlens
+      POSTGRES_PASSWORD: assetlens
+      POSTGRES_DB: assetlens
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U assetlens -d assetlens"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASSETLENS_DATABASE_URL: postgresql://assetlens:assetlens@db:5432/assetlens
+      ASSETLENS_LLM: ${ASSETLENS_LLM:-heuristic}
+      ASSETLENS_LLM_MODEL: ${ASSETLENS_LLM_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      ASSETLENS_ONLINE_GEOCODE: ${ASSETLENS_ONLINE_GEOCODE:-0}
+      ASSETLENS_ONLINE_HAZARDS: ${ASSETLENS_ONLINE_HAZARDS:-0}
+      ASSETLENS_ALERT_WEBHOOK: ${ASSETLENS_ALERT_WEBHOOK:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - appvar:/app/var
+volumes:
+  pgdata:
+  appvar:

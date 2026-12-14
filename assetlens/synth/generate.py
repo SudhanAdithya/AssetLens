@@ -104,10 +104,10 @@ def _styles():
     return ss["Title"], ss["Heading2"], ss["BodyText"]
 
 
-def _cover(story, fund, total_text, count):
+def _cover(story, fund, total_text, count, date_text=REPORT_DATE_TEXT):
     title, h2, body = _styles()
     story.append(Paragraph(fund["name"], title))
-    story.append(Paragraph(f"Quarterly report to limited partners for the period ended {REPORT_DATE_TEXT}", body))
+    story.append(Paragraph(f"Quarterly report to limited partners for the period ended {date_text}", body))
     story.append(Spacer(1, 0.2 * inch))
     story.append(Paragraph("Portfolio summary", h2))
     story.append(Paragraph(f"Number of properties: {count}", body))
@@ -187,7 +187,17 @@ def _render_narrative(path: Path, fund, assets, stated_total, vague: dict, appen
     doc.build(story)
 
 
-def generate(out_dir: str | Path = "corpus", seed: int = 7) -> list[str]:
+def generate(out_dir: str | Path = "corpus", seed: int = 7, profile: str = "core") -> list[str]:
+    """Write the synthetic corpus. profile="extended" adds the extended benchmark (see extended.py)."""
+    written = _generate_core(out_dir, seed)
+    if profile == "extended":
+        from .extended import generate_extended
+
+        written += generate_extended(out_dir, seed)
+    return written
+
+
+def _generate_core(out_dir: str | Path = "corpus", seed: int = 7) -> list[str]:
     out = Path(out_dir)
     (out / "ground_truth").mkdir(parents=True, exist_ok=True)
     rng = random.Random(seed)
@@ -236,5 +246,7 @@ def generate(out_dir: str | Path = "corpus", seed: int = 7) -> list[str]:
 
 
 if __name__ == "__main__":
-    for p in generate():
+    import sys
+
+    for p in generate(profile=sys.argv[1] if len(sys.argv) > 1 else "core"):
         print("wrote", p)

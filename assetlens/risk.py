@@ -1,119 +1,226 @@
-"""Physical risk scoring on top of the asset register.
+"""Physical risk exposure on top of the asset register.
 
-The bundled hazard model is ILLUSTRATIVE: bands come from simple distance and
-state rules and the damage ratios are placeholder numbers. The structure is the
-point; swap in FEMA National Risk Index scores and published vulnerability
-curves for anything beyond a demo.
+For each accepted asset:
+
+* hazard bands (high, medium, low) for hurricane, flood and wildfire from the
+  selected hazard provider (FEMA NRI county ratings by default)
+* expected annual loss = fund share value x FEMA's building annual loss rate
+  for the county's rating class (NRI model only)
+* stress loss = fund share value x an illustrative damage ratio for the band,
+  a "what if the hazard hits" number, not a forecast
+* for metro or state level assets, the band range across the uncertainty
+  circle, so a vague location is reported as a range rather than a point
+
+Exposure rolls these up by hazard band, fund, region, state and asset type.
 """
 from __future__ import annotations
 
-import json
+import math
 from functools import lru_cache
-from pathlib import Path
+from typing import Optional
 
-from .geo import haversine_km
+from .config import settings
+from .hazards import BAND_ORDER, HAZARDS, worst
+from .hazards import hurdat, illustrative, nri
 from .schema import AssetRecord
 
-HAZARDS = ["hurricane", "flood", "wildfire"]
+STRESS_RATIOS = {  # illustrative placeholders, labelled as such everywhere they are shown
+    "hurricane": {"low": 0.0, "medium": 0.04, "high": 0.12, "unknown": 0.0},
+    "flood": {"low": 0.0, "medium": 0.03, "high": 0.10, "unknown": 0.0},
+    "wildfire": {"low": 0.0, "medium": 0.03, "high": 0.15, "unknown": 0.0},
+}
+REGIONS = {
+    "Northeast": {"CT", "ME", "MA", "NH", "RI", "VT", "NJ", "NY", "PA"},
+    "Midwest": {"IL", "IN", "MI", "OH", "WI", "IA", "KS", "MN", "MO", "NE", "ND", "SD"},
+    "South": {"DE", "DC", "FL", "GA", "MD", "NC", "SC", "VA", "WV", "AL", "KY", "MS", "TN", "AR", "LA", "OK", "TX"},
+    "West": {"AZ", "CO", "ID", "MT", "NV", "NM", "UT", "WY", "AK", "CA", "HI", "OR", "WA"},
+}
+RANGE_MIN_RADIUS_KM = 15.0
+MODEL_NOTES = {
+    "nri": ("Hazard bands rank each asset's county by FEMA National Risk Index v1.20 (Dec 2025) expected annual "
+            "building loss rate (top 20% of US counties = high, 50-80th percentile = medium). Expected annual loss "
+            "= fund share x that rate. Hurricane passes are NOAA HURDAT2 tracks 1950-2015. County averages blur "
+            "flood risk, which varies by street. Stress losses use illustrative damage ratios and are not forecasts."),
+    "illustrative": ("ILLUSTRATIVE v0 hazard model: bands from distance and state rules, placeholder damage ratios. "
+                     "For demonstration only."),
+}
 
 
-@lru_cache(maxsize=1)
-def model() -> dict:
-    return json.loads((Path(__file__).parent / "data" / "hazard_model.json").read_text())
+def region_of(state: Optional[str]) -> str:
+    for name, members in REGIONS.items():
+        if state in members:
+            return name
+    return "Unknown"
 
 
-def _nearest_km(point, coast) -> float:
-    return min(haversine_km(point, tuple(c)) for c in coast)
+def model_note(model: Optional[str] = None) -> str:
+    return MODEL_NOTES.get(model or settings().hazard_model, MODEL_NOTES["nri"])
 
 
-def _band(distance: float, bands: dict) -> str:
-    if distance <= bands["high"]:
-        return "high"
-    if distance <= bands["medium"]:
-        return "medium"
-    return "low"
+def model() -> dict:  # backwards compatible accessor used by older callers
+    return {"_note": model_note(), "scenarios": illustrative.model()["scenarios"]}
 
 
-def hazard_bands(record: AssetRecord) -> dict[str, str]:
-    if record.lat is None or record.lon is None:
-        return {h: "unknown" for h in HAZARDS}
-    m = model()
-    pt = (record.lat, record.lon)
-    hurricane = _band(_nearest_km(pt, m["hurricane_coast"]), m["hurricane_bands_km"])
-    flood = _band(_nearest_km(pt, m["hurricane_coast"] + m["pacific_coast"]), m["flood_bands_km"])
-    if f"{record.city}, {record.state}" in m["floodplain_cities"]:
-        flood = "high"
-    wildfire = m["wildfire_state_bands"].get(record.state or "", "low")
-    return {"hurricane": hurricane, "flood": flood, "wildfire": wildfire}
-
-
-def score_asset(record: AssetRecord) -> dict:
-    bands = hazard_bands(record)
-    share = record.fund_share_usd or 0.0
-    ratios = model()["damage_ratios"]
-    losses = {h: share * ratios[h].get(b, 0.0) for h, b in bands.items()}
-    return {"bands": bands, "stress_loss_usd": losses, "fund_share_usd": share}
-
-
-def portfolio_exposure(records: list[AssetRecord]) -> dict:
-    accepted = [r for r in records if r.status == "accepted"]
-    out = {
-        "asset_count": len(accepted),
-        "fund_share_usd": 0.0,
-        "by_hazard": {h: {"high": 0.0, "medium": 0.0, "low": 0.0, "unknown": 0.0, "stress_loss_usd": 0.0}
-                      for h in HAZARDS},
-        "by_fund": {},
-    }
-    for r in accepted:
-        s = score_asset(r)
-        out["fund_share_usd"] += s["fund_share_usd"]
-        fund = out["by_fund"].setdefault(r.fund_name or r.doc_id, {"fund_share_usd": 0.0, "stress_loss_usd": 0.0})
-        fund["fund_share_usd"] += s["fund_share_usd"]
-        for h in HAZARDS:
-            out["by_hazard"][h][s["bands"][h]] += s["fund_share_usd"]
-            out["by_hazard"][h]["stress_loss_usd"] += s["stress_loss_usd"][h]
-            fund["stress_loss_usd"] += s["stress_loss_usd"][h]
-    return out
-
-
-def _densify(track: list, step_km: float = 10.0) -> list[tuple[float, float]]:
-    pts = [tuple(track[0])]
-    for a, b in zip(track, track[1:]):
-        n = max(1, int(haversine_km(tuple(a), tuple(b)) // step_km))
-        for i in range(1, n + 1):
-            t = i / n
-            pts.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+def _ring(lat: float, lon: float, radius_km: float, n: int = 8) -> list[tuple[float, float]]:
+    pts = [(lat, lon)]
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        dlat = radius_km * math.cos(a) / 110.57
+        dlon = radius_km * math.sin(a) / (111.32 * max(0.2, math.cos(math.radians(lat))))
+        pts.append((lat + dlat, lon + dlon))
+        pts.append((lat + dlat / 2, lon + dlon / 2))
     return pts
 
 
+@lru_cache(maxsize=4096)
+def _bands_at(lat: float, lon: float, model_name: str, city: Optional[str], state: Optional[str],
+              fips: Optional[str] = None) -> tuple:
+    if model_name == "illustrative":
+        b = illustrative.bands_at(lat, lon, city, state)
+        return tuple(b[h] for h in HAZARDS), (0.0, 0.0, 0.0), None
+    from .geo import county_for
+
+    if fips is None:
+        fips, _, _ = county_for(lat, lon)
+    c = nri.county_bands(fips)
+    if c is None:
+        return ("unknown",) * 3, (0.0, 0.0, 0.0), None
+    return (tuple(c["bands"][h] for h in HAZARDS), tuple(c["annual_loss_rate"][h] for h in HAZARDS),
+            (c["ratings"], fips, c["percentile"]))
+
+
+@lru_cache(maxsize=4096)
+def _passes(lat: float, lon: float) -> tuple[int, int]:
+    return hurdat.passes_near(lat, lon, 100.0), hurdat.passes_near(lat, lon, 100.0, hurdat.KT_MAJOR)
+
+
+def score_asset(record: AssetRecord, model_name: Optional[str] = None, online: Optional[bool] = None) -> dict:
+    s = settings()
+    model_name = model_name or s.hazard_model
+    share = record.fund_share_usd or 0.0
+    empty = {h: "unknown" for h in HAZARDS}
+    if record.lat is None or record.lon is None:
+        return {"bands": empty, "band_range": None, "stress_loss_usd": {h: 0.0 for h in HAZARDS},
+                "annual_loss_usd": {h: 0.0 for h in HAZARDS}, "fund_share_usd": share, "details": {},
+                "model": model_name}
+    lat, lon = round(record.lat, 4), round(record.lon, 4)
+    band_t, rate_t, info = _bands_at(lat, lon, model_name, record.city, record.state, record.county_fips)
+    bands = dict(zip(HAZARDS, band_t))
+    rates = dict(zip(HAZARDS, rate_t))
+    details: dict = {}
+    if info:
+        details["nri_ratings"], details["county_fips"], details["loss_rate_percentile"] = info
+        details["annual_loss_rate"] = dict(rates)
+    passes, major = _passes(lat, lon)
+    details["hurricane_passes_100km_1950_2015"] = passes
+    details["major_hurricane_passes_100km_1950_2015"] = major
+
+    online = s.online_hazards if online is None else online
+    if online and record.location_precision == "street" and (record.geocode_method or "").endswith("_street"):
+        from .hazards.nfhl import flood_zone
+
+        z = flood_zone(record.lat, record.lon)
+        if z:
+            details["fema_flood_zone"] = z
+            if z.get("band"):
+                bands["flood"] = z["band"]
+
+    band_range = None
+    if (record.location_radius_km or 0) >= RANGE_MIN_RADIUS_KM:
+        seen: dict[str, set] = {h: set() for h in HAZARDS}
+        for plat, plon in _ring(record.lat, record.lon, record.location_radius_km):
+            bt, _, _ = _bands_at(round(plat, 3), round(plon, 3), model_name, record.city, record.state)
+            for h, b in zip(HAZARDS, bt):
+                if b != "unknown":
+                    seen[h].add(b)
+        band_range = {h: [min(v, key=BAND_ORDER.get), max(v, key=BAND_ORDER.get)] if v else ["unknown", "unknown"]
+                      for h, v in seen.items()}
+
+    stress = {h: share * STRESS_RATIOS[h][bands[h]] for h in HAZARDS}
+    annual = {h: share * rates[h] for h in HAZARDS}
+    return {"bands": bands, "band_range": band_range, "stress_loss_usd": stress, "annual_loss_usd": annual,
+            "fund_share_usd": share, "details": details, "model": model_name}
+
+
+def current_ids(records: list[AssetRecord]) -> set[str]:
+    """Asset ids from each fund's latest report. Earlier quarters stay in the store as history
+    (for quarter on quarter checks) but must not be counted again in exposure."""
+    latest: dict[str, str] = {}
+    for r in records:
+        key = r.fund_name or r.doc_id
+        if (r.report_date or "") > latest.get(key, ""):
+            latest[key] = r.report_date or ""
+        latest.setdefault(key, r.report_date or "")
+    return {r.asset_id for r in records if (r.report_date or "") == latest[r.fund_name or r.doc_id]}
+
+
+def current_only(records: list[AssetRecord]) -> list[AssetRecord]:
+    ids = current_ids(records)
+    return [r for r in records if r.asset_id in ids]
+
+
+def _bucket() -> dict:
+    return {"fund_share_usd": 0.0, "stress_loss_usd": 0.0, "annual_loss_usd": 0.0, "high_any_usd": 0.0, "assets": 0}
+
+
+def portfolio_exposure(records: list[AssetRecord], model_name: Optional[str] = None) -> dict:
+    model_name = model_name or settings().hazard_model
+    accepted = [r for r in current_only(records) if r.status == "accepted"]
+    out = {
+        "model": model_name,
+        "asset_count": len(accepted),
+        "fund_share_usd": 0.0,
+        "stress_loss_usd": 0.0,
+        "annual_loss_usd": 0.0,
+        "uncertain_location_usd": 0.0,
+        "by_hazard": {h: {"high": 0.0, "medium": 0.0, "low": 0.0, "unknown": 0.0, "stress_loss_usd": 0.0,
+                          "annual_loss_usd": 0.0, "range_could_be_high_usd": 0.0} for h in HAZARDS},
+        "by_fund": {}, "by_region": {}, "by_state": {}, "by_type": {},
+        "top_assets": [],
+    }
+    scored = []
+    for r in accepted:
+        s = score_asset(r, model_name)
+        share = s["fund_share_usd"]
+        stress = sum(s["stress_loss_usd"].values())
+        annual = sum(s["annual_loss_usd"].values())
+        high_any = share if worst(*s["bands"].values()) == "high" else 0.0
+        out["fund_share_usd"] += share
+        out["stress_loss_usd"] += stress
+        out["annual_loss_usd"] += annual
+        if s["band_range"]:
+            out["uncertain_location_usd"] += share
+        for h in HAZARDS:
+            hz = out["by_hazard"][h]
+            hz[s["bands"][h]] += share
+            hz["stress_loss_usd"] += s["stress_loss_usd"][h]
+            hz["annual_loss_usd"] += s["annual_loss_usd"][h]
+            if s["band_range"] and s["band_range"][h][1] == "high" and s["bands"][h] != "high":
+                hz["range_could_be_high_usd"] += share
+        for group, key in (("by_fund", r.fund_name or r.doc_id), ("by_region", region_of(r.state)),
+                           ("by_state", r.state or "Unknown"), ("by_type", r.asset_type)):
+            b = out[group].setdefault(key, _bucket())
+            b["fund_share_usd"] += share
+            b["stress_loss_usd"] += stress
+            b["annual_loss_usd"] += annual
+            b["high_any_usd"] += high_any
+            b["assets"] += 1
+        scored.append((stress, r, s))
+    scored.sort(key=lambda t: t[0], reverse=True)
+    out["top_assets"] = [{"asset_id": r.asset_id, "asset_name": r.asset_name, "fund_name": r.fund_name,
+                          "city": r.city, "state": r.state, "fund_share_usd": s["fund_share_usd"],
+                          "stress_loss_usd": stress, "bands": s["bands"]} for stress, r, s in scored[:10]]
+    return out
+
+
+# Scenario entry points live in events.py; re-exported here for older imports
 def list_scenarios() -> list[dict]:
-    return model()["scenarios"]
+    from .events import list_scenarios as _list
+
+    return _list()
 
 
 def run_scenario(scenario_id: str, records: list[AssetRecord]) -> dict:
-    sc = next((s for s in model()["scenarios"] if s["id"] == scenario_id), None)
-    if sc is None:
-        raise KeyError(scenario_id)
-    track = _densify(sc["track"])
-    hits = []
-    for r in records:
-        if r.status != "accepted" or r.lat is None:
-            continue
-        d = min(haversine_km((r.lat, r.lon), p) for p in track)
-        zone = next((z for z in sc["zones"] if d <= z["radius_km"]), None)
-        if zone is None:
-            continue
-        share = r.fund_share_usd or 0.0
-        hits.append({
-            "asset_id": r.asset_id, "asset_name": r.asset_name, "fund_name": r.fund_name,
-            "city": r.city, "state": r.state, "distance_km": round(d, 1), "zone": zone["name"],
-            "fund_share_usd": share, "loss_usd": share * zone["damage_ratio"],
-        })
-    hits.sort(key=lambda h: h["loss_usd"], reverse=True)
-    return {
-        "scenario": sc,
-        "assets_in_path": len(hits),
-        "value_in_path_usd": sum(h["fund_share_usd"] for h in hits),
-        "estimated_loss_usd": sum(h["loss_usd"] for h in hits),
-        "hits": hits,
-    }
+    from .events import run_scenario as _run
+
+    return _run(scenario_id, records)

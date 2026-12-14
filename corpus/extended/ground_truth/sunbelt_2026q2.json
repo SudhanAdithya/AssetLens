@@ -1,0 +1,131 @@
+{
+  "doc_id": "sunbelt_2026q2",
+  "fund_name": "Sunbelt Office Partners",
+  "report_date": "2026-06-30",
+  "layout": "table_b",
+  "file": "sunbelt_2026q2.pdf",
+  "scanned": false,
+  "suite": "extended",
+  "true_total_value_usd": 1639600000.0,
+  "stated_total_value_usd": 1639600000.0,
+  "stated_asset_count": 11,
+  "assets": [
+    {
+      "asset_name": "Summit Plaza",
+      "asset_type": "office",
+      "address": "6690 Broadway",
+      "city": "Austin",
+      "state": "TX",
+      "size_sqft": 629000.0,
+      "value_usd": 201700000.0,
+      "ownership_pct": 100.0,
+      "zip": "77950"
+    },
+    {
+      "asset_name": "Harbor Square",
+      "asset_type": "office",
+      "address": "3660 Park Avenue",
+      "city": "Nashville",
+      "state": "TN",
+      "size_sqft": 154000.0,
+      "value_usd": 74800000.0,
+      "ownership_pct": 51.0,
+      "zip": "37759"
+    },
+    {
+      "asset_name": "Parkview Plaza",
+      "asset_type": "office",
+      "address": "9210 Main Street",
+      "city": "Charlotte",
+      "state": "NC",
+      "size_sqft": 665000.0,
+      "value_usd": 186300000.0,
+      "ownership_pct": 51.0,
+      "zip": "28241"
+    },
+    {
+      "asset_name": "Parkview Tower",
+      "asset_type": "office",
+      "address": "4020 Market Street",
+      "city": "Raleigh",
+      "state": "NC",
+      "size_sqft": 315000.0,
+      "value_usd": 223100000.0,
+      "ownership_pct": 100.0,
+      "zip": "28390"
+    },
+    {
+      "asset_name": "Liberty Square",
+      "asset_type": "office",
+      "address": "6600 Washington Street",
+      "city": "Orlando",
+      "state": "FL",
+      "size_sqft": 269000.0,
+      "value_usd": 126900000.0,
+      "ownership_pct": 51.0,
+      "zip": "33327"
+    },
+    {
+      "asset_name": "Desert Willow Tower",
+      "asset_type": "retail",
+      "address": "7390 Washington Street",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "size_sqft": 823000.0,
+      "value_usd": 157200000.0,
+      "ownership_pct": 80.0,
+      "zip": "86623"
+    },
+    {
+      "asset_name": "Crescent Tower",
+      "asset_type": "retail",
+      "address": "2260 Congress Avenue",
+      "city": "Atlanta",
+      "state": "GA",
+      "size_sqft": 559000.0,
+      "value_usd": 255300000.0,
+      "ownership_pct": 51.0,
+      "zip": "31484"
+    },
+    {
+      "asset_name": "Magnolia Square",
+      "asset_type": "office",
+      "address": "6510 Commerce Street",
+      "city": "San Antonio",
+      "state": "TX",
+      "size_sqft": 481000.0,
+      "value_usd": 117100000.0,
+      "ownership_pct": 90.0,
+      "zip": "77534"
+    },
+    {
+      "asset_name": "Sierra Square",
+      "asset_type": "office",
+      "address": "3770 Pine Street",
+      "city": "Tempe",
+      "state": "AZ",
+      "size_sqft": 689000.0,
+      "value_usd": 169700000.0,
+      "ownership_pct": 51.0,
+      "zip": "86271"
+    },
+    {
+      "asset_name": "Sierra Tower",
+      "asset_type": "office",
+      "address": "4130 Congress Avenue",
+      "city": "Birmingham",
+      "state": "AL",
+      "size_sqft": 423000.0,
+      "value_usd": 127500000.0,
+      "ownership_pct": 90.0,
+      "zip": "36735"
+    }
+  ],
+  "expected": {
+    "doc_flags": [
+      "count_mismatch"
+    ],
+    "asset_flags": {},
+    "review_assets": []
+  }
+}

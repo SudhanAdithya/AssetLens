@@ -1,0 +1,144 @@
+{
+  "doc_id": "cedar_ridge_2026q2",
+  "fund_name": "Cedar Ridge Residential Fund III",
+  "report_date": "2026-06-30",
+  "layout": "narrative",
+  "true_total_value_usd": 1008400000.0,
+  "stated_total_value_usd": 1008400000.0,
+  "assets": [
+    {
+      "asset_name": "Ironwood Lofts",
+      "asset_type": "multifamily",
+      "address": "9140 Market Street",
+      "city": "Los Angeles",
+      "state": "CA",
+      "size_sqft": 268000.0,
+      "value_usd": 43500000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Highland Commons",
+      "asset_type": "multifamily",
+      "address": "2460 Market Street",
+      "city": "San Diego",
+      "state": "CA",
+      "size_sqft": 446000.0,
+      "value_usd": 109200000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Liberty Apartments",
+      "asset_type": "multifamily",
+      "address": "8610 Camelback Road",
+      "city": "Sacramento",
+      "state": "CA",
+      "size_sqft": 197000.0,
+      "value_usd": 59400000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Lakeshore Residences",
+      "asset_type": "multifamily",
+      "address": "9850 Market Street",
+      "city": "Santa Rosa",
+      "state": "CA",
+      "size_sqft": 296000.0,
+      "value_usd": 50300000.0,
+      "ownership_pct": 51.0
+    },
+    {
+      "asset_name": "Seaport Residences",
+      "asset_type": "multifamily",
+      "address": "4170 Central Avenue",
+      "city": "Phoenix",
+      "state": "AZ",
+      "size_sqft": 407000.0,
+      "value_usd": 82900000.0,
+      "ownership_pct": 90.0
+    },
+    {
+      "asset_name": "Summit Lofts",
+      "asset_type": "multifamily",
+      "address": "2230 Grand Avenue",
+      "city": "Denver",
+      "state": "CO",
+      "size_sqft": 141000.0,
+      "value_usd": 101600000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Canyon Commons",
+      "asset_type": "multifamily",
+      "address": "5590 Main Street",
+      "city": "Boise",
+      "state": "ID",
+      "size_sqft": 154000.0,
+      "value_usd": 98100000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Bayou Residences",
+      "asset_type": "multifamily",
+      "address": "6590 Park Avenue",
+      "city": "Reno",
+      "state": "NV",
+      "size_sqft": 323000.0,
+      "value_usd": 126800000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Commonwealth Lofts",
+      "asset_type": "multifamily",
+      "address": "5010 Washington Street",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "size_sqft": 400000.0,
+      "value_usd": 47900000.0,
+      "ownership_pct": 100.0
+    },
+    {
+      "asset_name": "Ridge Apartments",
+      "asset_type": "multifamily",
+      "address": "5000 Camelback Road",
+      "city": "Portland",
+      "state": "OR",
+      "size_sqft": 233000.0,
+      "value_usd": 45700000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Bayou Apartments",
+      "asset_type": "multifamily",
+      "address": "7160 Harbor Road",
+      "city": "Seattle",
+      "state": "WA",
+      "size_sqft": 294000.0,
+      "value_usd": 134900000.0,
+      "ownership_pct": 80.0
+    },
+    {
+      "asset_name": "Foundry Residences",
+      "asset_type": "multifamily",
+      "address": "9400 Camelback Road",
+      "city": "Albuquerque",
+      "state": "NM",
+      "size_sqft": 206000.0,
+      "value_usd": 108100000.0,
+      "ownership_pct": 100.0
+    }
+  ],
+  "expected": {
+    "doc_flags": [],
+    "asset_flags": {
+      "Seaport Residences": [
+        "resolved_from_other_page"
+      ],
+      "Canyon Commons": [
+        "vague_location"
+      ]
+    },
+    "review_assets": [
+      "Canyon Commons"
+    ]
+  }
+}

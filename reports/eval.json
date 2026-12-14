@@ -1,0 +1,1095 @@
+{
+  "label": "agent",
+  "extractor": "heuristic",
+  "config": {
+    "citation_check": true,
+    "resolve": true,
+    "repair": true,
+    "validate": true,
+    "use_images": true
+  },
+  "asset_recall": 1.0,
+  "field_accuracy": 1.0,
+  "field_accuracy_digital": 1.0,
+  "field_accuracy_scanned": null,
+  "citation_validity": 1.0,
+  "error_detection_recall": 1.0,
+  "false_flag_rate": 0.0,
+  "straight_through_rate": 0.9722,
+  "register_error_rate": 0.0,
+  "geocode_accuracy_250m": 1.0,
+  "median_geocode_error_km": 0.0,
+  "seconds_per_doc": 0.081,
+  "tokens_per_doc": 0,
+  "cost_per_doc_usd": 0.0,
+  "errors_by_type": {
+    "city_fuzzy_match": {
+      "expected": 1,
+      "caught": 1
+    },
+    "resolved_from_other_page": {
+      "expected": 1,
+      "caught": 1
+    },
+    "total_mismatch": {
+      "expected": 1,
+      "caught": 1
+    },
+    "vague_location": {
+      "expected": 1,
+      "caught": 1
+    }
+  },
+  "documents": 3,
+  "totals": {
+    "truth_assets": 36,
+    "found_assets": 36,
+    "fields": 216,
+    "fields_correct": 216,
+    "fields_digital": 216,
+    "fields_digital_correct": 216,
+    "fields_scanned": 0,
+    "fields_scanned_correct": 0,
+    "citations": 263,
+    "citations_verified": 263,
+    "expected_flags": 4,
+    "flags_caught": 4,
+    "clean_assets": 33,
+    "false_flags": 0,
+    "records": 36,
+    "accepted": 35,
+    "accepted_fields": 210,
+    "accepted_wrong": 0,
+    "extra_records": 0,
+    "geocoded": 36,
+    "geocode_within_250m": 36,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "llm_calls": 0,
+    "cost_usd": 0.0
+  },
+  "per_document": [
+    {
+      "doc_id": "cedar_ridge_2026q2",
+      "layout": "narrative",
+      "scanned": false,
+      "file_type": "pdf",
+      "extractor": "heuristic",
+      "found": 12,
+      "truth": 12,
+      "fields_correct": 72,
+      "fields": 72,
+      "expected_flags": 2,
+      "flags_caught": 2,
+      "in_review": 1,
+      "seconds": 0.13,
+      "field_accuracy": 1.0
+    },
+    {
+      "doc_id": "harborline_2026q2",
+      "layout": "table_a",
+      "scanned": false,
+      "file_type": "pdf",
+      "extractor": "heuristic",
+      "found": 12,
+      "truth": 12,
+      "fields_correct": 72,
+      "fields": 72,
+      "expected_flags": 1,
+      "flags_caught": 1,
+      "in_review": 0,
+      "seconds": 0.06,
+      "field_accuracy": 1.0
+    },
+    {
+      "doc_id": "northgate_2026q2",
+      "layout": "table_b",
+      "scanned": false,
+      "file_type": "pdf",
+      "extractor": "heuristic",
+      "found": 12,
+      "truth": 12,
+      "fields_correct": 72,
+      "fields": 72,
+      "expected_flags": 1,
+      "flags_caught": 1,
+      "in_review": 0,
+      "seconds": 0.05,
+      "field_accuracy": 1.0
+    }
+  ],
+  "suite": "core",
+  "corpus": "corpus",
+  "ablations": {
+    "agent (full)": {
+      "label": "agent (full)",
+      "extractor": "heuristic",
+      "config": {
+        "citation_check": true,
+        "resolve": true,
+        "repair": true,
+        "validate": true,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 1.0,
+      "field_accuracy_digital": 1.0,
+      "field_accuracy_scanned": null,
+      "citation_validity": 1.0,
+      "error_detection_recall": 1.0,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 0.9722,
+      "register_error_rate": 0.0,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.006,
+      "tokens_per_doc": 0,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 1
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 1
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 1
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 216,
+        "fields_digital": 216,
+        "fields_digital_correct": 216,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 263,
+        "citations_verified": 263,
+        "expected_flags": 4,
+        "flags_caught": 4,
+        "clean_assets": 33,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 35,
+        "accepted_fields": 210,
+        "accepted_wrong": 0,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_calls": 0,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 2,
+          "in_review": 1,
+          "seconds": 0.01,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        }
+      ]
+    },
+    "single call baseline": {
+      "label": "single call baseline",
+      "extractor": "heuristic",
+      "config": {
+        "citation_check": false,
+        "resolve": false,
+        "repair": false,
+        "validate": false,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 1.0,
+      "field_accuracy_digital": 1.0,
+      "field_accuracy_scanned": null,
+      "citation_validity": 1.0,
+      "error_detection_recall": 0.25,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 1.0,
+      "register_error_rate": 0.0,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.003,
+      "tokens_per_doc": 0,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 0
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 0
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 0
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 216,
+        "fields_digital": 216,
+        "fields_digital_correct": 216,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 262,
+        "citations_verified": 262,
+        "expected_flags": 4,
+        "flags_caught": 1,
+        "clean_assets": 33,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 36,
+        "accepted_fields": 216,
+        "accepted_wrong": 0,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_calls": 0,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 0,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 0,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        }
+      ]
+    },
+    "no location search": {
+      "label": "no location search",
+      "extractor": "heuristic",
+      "config": {
+        "citation_check": true,
+        "resolve": false,
+        "repair": true,
+        "validate": true,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 1.0,
+      "field_accuracy_digital": 1.0,
+      "field_accuracy_scanned": null,
+      "citation_validity": 1.0,
+      "error_detection_recall": 0.75,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 0.9444,
+      "register_error_rate": 0.0,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.007,
+      "tokens_per_doc": 0,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 0
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 1
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 1
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 216,
+        "fields_digital": 216,
+        "fields_digital_correct": 216,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 262,
+        "citations_verified": 262,
+        "expected_flags": 4,
+        "flags_caught": 3,
+        "clean_assets": 33,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 34,
+        "accepted_fields": 204,
+        "accepted_wrong": 0,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_calls": 0,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 1,
+          "in_review": 2,
+          "seconds": 0.01,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        }
+      ]
+    },
+    "no citation check": {
+      "label": "no citation check",
+      "extractor": "heuristic",
+      "config": {
+        "citation_check": false,
+        "resolve": true,
+        "repair": true,
+        "validate": true,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 1.0,
+      "field_accuracy_digital": 1.0,
+      "field_accuracy_scanned": null,
+      "citation_validity": 1.0,
+      "error_detection_recall": 1.0,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 0.9722,
+      "register_error_rate": 0.0,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.003,
+      "tokens_per_doc": 0,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 1
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 1
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 1
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 216,
+        "fields_digital": 216,
+        "fields_digital_correct": 216,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 263,
+        "citations_verified": 263,
+        "expected_flags": 4,
+        "flags_caught": 4,
+        "clean_assets": 33,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 35,
+        "accepted_fields": 210,
+        "accepted_wrong": 0,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_calls": 0,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 2,
+          "in_review": 1,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "heuristic",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        }
+      ]
+    }
+  },
+  "guard": {
+    "agent (full)": {
+      "label": "agent (full)",
+      "extractor": "mock",
+      "config": {
+        "citation_check": true,
+        "resolve": true,
+        "repair": true,
+        "validate": true,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 1.0,
+      "field_accuracy_digital": 1.0,
+      "field_accuracy_scanned": null,
+      "citation_validity": 1.0,
+      "error_detection_recall": 1.0,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 0.9722,
+      "register_error_rate": 0.0,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.009,
+      "tokens_per_doc": 7012,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 1
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 1
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 1
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 216,
+        "fields_digital": 216,
+        "fields_digital_correct": 216,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 263,
+        "citations_verified": 263,
+        "expected_flags": 4,
+        "flags_caught": 4,
+        "clean_assets": 33,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 35,
+        "accepted_fields": 210,
+        "accepted_wrong": 0,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 16117,
+        "output_tokens": 4920,
+        "llm_calls": 5,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 2,
+          "in_review": 1,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 1.0
+        }
+      ]
+    },
+    "no repair loop": {
+      "label": "no repair loop",
+      "extractor": "mock",
+      "config": {
+        "citation_check": true,
+        "resolve": true,
+        "repair": false,
+        "validate": true,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 0.9537,
+      "field_accuracy_digital": 0.9537,
+      "field_accuracy_scanned": null,
+      "citation_validity": 0.962,
+      "error_detection_recall": 1.0,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 0.6944,
+      "register_error_rate": 0.0,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.008,
+      "tokens_per_doc": 5479,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 1
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 1
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 1
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 206,
+        "fields_digital": 216,
+        "fields_digital_correct": 206,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 263,
+        "citations_verified": 253,
+        "expected_flags": 4,
+        "flags_caught": 4,
+        "clean_assets": 24,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 25,
+        "accepted_fields": 150,
+        "accepted_wrong": 0,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 12117,
+        "output_tokens": 4320,
+        "llm_calls": 3,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 2,
+          "in_review": 1,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 67,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 5,
+          "seconds": 0.01,
+          "field_accuracy": 0.9306
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 67,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 5,
+          "seconds": 0.01,
+          "field_accuracy": 0.9306
+        }
+      ]
+    },
+    "no citation check": {
+      "label": "no citation check",
+      "extractor": "mock",
+      "config": {
+        "citation_check": false,
+        "resolve": true,
+        "repair": true,
+        "validate": true,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 0.9537,
+      "field_accuracy_digital": 0.9537,
+      "field_accuracy_scanned": null,
+      "citation_validity": 0.962,
+      "error_detection_recall": 1.0,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 0.9722,
+      "register_error_rate": 0.0476,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.008,
+      "tokens_per_doc": 5479,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 1
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 1
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 1
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 206,
+        "fields_digital": 216,
+        "fields_digital_correct": 206,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 263,
+        "citations_verified": 253,
+        "expected_flags": 4,
+        "flags_caught": 4,
+        "clean_assets": 24,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 35,
+        "accepted_fields": 210,
+        "accepted_wrong": 10,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 12117,
+        "output_tokens": 4320,
+        "llm_calls": 3,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 2,
+          "in_review": 1,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 67,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 0.9306
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 67,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 0.9306
+        }
+      ]
+    },
+    "single call baseline": {
+      "label": "single call baseline",
+      "extractor": "mock",
+      "config": {
+        "citation_check": false,
+        "resolve": false,
+        "repair": false,
+        "validate": false,
+        "use_images": true
+      },
+      "asset_recall": 1.0,
+      "field_accuracy": 0.9537,
+      "field_accuracy_digital": 0.9537,
+      "field_accuracy_scanned": null,
+      "citation_validity": 0.9618,
+      "error_detection_recall": 0.25,
+      "false_flag_rate": 0.0,
+      "straight_through_rate": 1.0,
+      "register_error_rate": 0.0463,
+      "geocode_accuracy_250m": 1.0,
+      "median_geocode_error_km": 0.0,
+      "seconds_per_doc": 0.008,
+      "tokens_per_doc": 5479,
+      "cost_per_doc_usd": 0.0,
+      "errors_by_type": {
+        "city_fuzzy_match": {
+          "expected": 1,
+          "caught": 1
+        },
+        "resolved_from_other_page": {
+          "expected": 1,
+          "caught": 0
+        },
+        "total_mismatch": {
+          "expected": 1,
+          "caught": 0
+        },
+        "vague_location": {
+          "expected": 1,
+          "caught": 0
+        }
+      },
+      "documents": 3,
+      "totals": {
+        "truth_assets": 36,
+        "found_assets": 36,
+        "fields": 216,
+        "fields_correct": 206,
+        "fields_digital": 216,
+        "fields_digital_correct": 206,
+        "fields_scanned": 0,
+        "fields_scanned_correct": 0,
+        "citations": 262,
+        "citations_verified": 252,
+        "expected_flags": 4,
+        "flags_caught": 1,
+        "clean_assets": 24,
+        "false_flags": 0,
+        "records": 36,
+        "accepted": 36,
+        "accepted_fields": 216,
+        "accepted_wrong": 10,
+        "extra_records": 0,
+        "geocoded": 36,
+        "geocode_within_250m": 36,
+        "input_tokens": 12117,
+        "output_tokens": 4320,
+        "llm_calls": 3,
+        "cost_usd": 0.0
+      },
+      "per_document": [
+        {
+          "doc_id": "cedar_ridge_2026q2",
+          "layout": "narrative",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 72,
+          "fields": 72,
+          "expected_flags": 2,
+          "flags_caught": 0,
+          "in_review": 0,
+          "seconds": 0.0,
+          "field_accuracy": 1.0
+        },
+        {
+          "doc_id": "harborline_2026q2",
+          "layout": "table_a",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 67,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 0,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 0.9306
+        },
+        {
+          "doc_id": "northgate_2026q2",
+          "layout": "table_b",
+          "scanned": false,
+          "file_type": "pdf",
+          "extractor": "llm:mock",
+          "found": 12,
+          "truth": 12,
+          "fields_correct": 67,
+          "fields": 72,
+          "expected_flags": 1,
+          "flags_caught": 1,
+          "in_review": 0,
+          "seconds": 0.01,
+          "field_accuracy": 0.9306
+        }
+      ]
+    }
+  }
+}

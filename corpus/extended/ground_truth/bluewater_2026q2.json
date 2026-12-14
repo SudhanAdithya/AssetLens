@@ -1,0 +1,270 @@
+{
+  "doc_id": "bluewater_2026q2",
+  "fund_name": "Bluewater Coastal Logistics Fund",
+  "report_date": "2026-06-30",
+  "layout": "split_table",
+  "file": "bluewater_2026q2.pdf",
+  "scanned": false,
+  "suite": "extended",
+  "true_total_value_usd": 1062500000.0,
+  "stated_total_value_usd": 1062500000.0,
+  "stated_asset_count": 22,
+  "assets": [
+    {
+      "asset_name": "Magnolia Port Center",
+      "asset_type": "industrial",
+      "address": "6680 Camelback Road",
+      "city": "Galveston",
+      "state": "TX",
+      "size_sqft": 244000.0,
+      "value_usd": 51700000.0,
+      "ownership_pct": 51.0,
+      "zip": "77749"
+    },
+    {
+      "asset_name": "Bayou Distribution Park",
+      "asset_type": "industrial",
+      "address": "9480 Harbor Road",
+      "city": "Corpus Christi",
+      "state": "TX",
+      "size_sqft": 739000.0,
+      "value_usd": 30400000.0,
+      "ownership_pct": 51.0,
+      "zip": "77732"
+    },
+    {
+      "asset_name": "Pelican Commerce Center",
+      "asset_type": "industrial",
+      "address": "5510 Congress Avenue",
+      "city": "Port Arthur",
+      "state": "TX",
+      "size_sqft": 178000.0,
+      "value_usd": 69000000.0,
+      "ownership_pct": 51.0,
+      "zip": "77423"
+    },
+    {
+      "asset_name": "Summit Commerce Center",
+      "asset_type": "industrial",
+      "address": "3040 River Road",
+      "city": "Lake Charles",
+      "state": "LA",
+      "size_sqft": 542000.0,
+      "value_usd": 21900000.0,
+      "ownership_pct": 100.0,
+      "zip": "70806"
+    },
+    {
+      "asset_name": "Waterford Commerce Center",
+      "asset_type": "industrial",
+      "address": "9540 Industrial Boulevard",
+      "city": "Gulfport",
+      "state": "MS",
+      "size_sqft": 196000.0,
+      "value_usd": 61800000.0,
+      "ownership_pct": 100.0,
+      "zip": "39967"
+    },
+    {
+      "asset_name": "Hudson Logistics Center",
+      "asset_type": "industrial",
+      "address": "1420 Ocean Avenue",
+      "city": "Biloxi",
+      "state": "MS",
+      "size_sqft": 330000.0,
+      "value_usd": 78600000.0,
+      "ownership_pct": 80.0,
+      "zip": "39439"
+    },
+    {
+      "asset_name": "Waterford Logistics Center",
+      "asset_type": "industrial",
+      "address": "3750 Congress Avenue",
+      "city": "Mobile",
+      "state": "AL",
+      "size_sqft": 468000.0,
+      "value_usd": 65900000.00000001,
+      "ownership_pct": 100.0,
+      "zip": "36881"
+    },
+    {
+      "asset_name": "Aspen Distribution Park",
+      "asset_type": "industrial",
+      "address": "5690 Camelback Road",
+      "city": "Pensacola",
+      "state": "FL",
+      "size_sqft": 526000.0,
+      "value_usd": 18500000.0,
+      "ownership_pct": 80.0,
+      "zip": "33731"
+    },
+    {
+      "asset_name": "Seaport Port Center",
+      "asset_type": "industrial",
+      "address": "2040 Commerce Street",
+      "city": "Panama City",
+      "state": "FL",
+      "size_sqft": 538000.0,
+      "value_usd": 64300000.0,
+      "ownership_pct": 100.0,
+      "zip": "33653"
+    },
+    {
+      "asset_name": "Desert Willow Distribution Park",
+      "asset_type": "industrial",
+      "address": "4030 Market Street",
+      "city": "Tampa",
+      "state": "FL",
+      "size_sqft": 366000.0,
+      "value_usd": 68300000.0,
+      "ownership_pct": 90.0,
+      "zip": "33834"
+    },
+    {
+      "asset_name": "Desert Willow Port Center",
+      "asset_type": "industrial",
+      "address": "5520 Lake Street",
+      "city": "Fort Myers",
+      "state": "FL",
+      "size_sqft": 340000.0,
+      "value_usd": 36900000.0,
+      "ownership_pct": 100.0,
+      "zip": "33464"
+    },
+    {
+      "asset_name": "Hudson Distribution Park",
+      "asset_type": "industrial",
+      "address": "9580 Camelback Road",
+      "city": "Naples",
+      "state": "FL",
+      "size_sqft": 259000.0,
+      "value_usd": 28800000.0,
+      "ownership_pct": 51.0,
+      "zip": "33265"
+    },
+    {
+      "asset_name": "Sierra Logistics Center",
+      "asset_type": "industrial",
+      "address": "4400 Central Avenue",
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "size_sqft": 713000.0,
+      "value_usd": 72700000.0,
+      "ownership_pct": 51.0,
+      "zip": "33958"
+    },
+    {
+      "asset_name": "Silverleaf Distribution Park",
+      "asset_type": "industrial",
+      "address": "2740 Market Street",
+      "city": "West Palm Beach",
+      "state": "FL",
+      "size_sqft": 238000.0,
+      "value_usd": 42800000.0,
+      "ownership_pct": 90.0,
+      "zip": "33167"
+    },
+    {
+      "asset_name": "Parkview Distribution Park",
+      "asset_type": "industrial",
+      "address": "7540 Grand Avenue",
+      "city": "Daytona Beach",
+      "state": "FL",
+      "size_sqft": 397000.0,
+      "value_usd": 39900000.0,
+      "ownership_pct": 100.0,
+      "zip": "33850"
+    },
+    {
+      "asset_name": "Lakeshore Distribution Park",
+      "asset_type": "industrial",
+      "address": "5300 Grand Avenue",
+      "city": "Jacksonville",
+      "state": "FL",
+      "size_sqft": 514000.0,
+      "value_usd": 64400000.00000001,
+      "ownership_pct": 80.0,
+      "zip": "33570"
+    },
+    {
+      "asset_name": "Aspen Logistics Center",
+      "asset_type": "industrial",
+      "address": "7350 Commerce Street",
+      "city": "Savannah",
+      "state": "GA",
+      "size_sqft": 459000.0,
+      "value_usd": 54400000.0,
+      "ownership_pct": 51.0,
+      "zip": "31182"
+    },
+    {
+      "asset_name": "Harbor Commerce Center",
+      "asset_type": "industrial",
+      "address": "2210 River Road",
+      "city": "Charleston",
+      "state": "SC",
+      "size_sqft": 319000.0,
+      "value_usd": 26600000.0,
+      "ownership_pct": 100.0,
+      "zip": "29149"
+    },
+    {
+      "asset_name": "Cypress Logistics Center",
+      "asset_type": "industrial",
+      "address": "640 Grand Avenue",
+      "city": "Myrtle Beach",
+      "state": "SC",
+      "size_sqft": 592000.0,
+      "value_usd": 44200000.0,
+      "ownership_pct": 90.0,
+      "zip": "29682"
+    },
+    {
+      "asset_name": "Cascade Distribution Park",
+      "asset_type": "industrial",
+      "address": "5820 Pine Street",
+      "city": "Wilmington",
+      "state": "NC",
+      "size_sqft": 569000.0,
+      "value_usd": 46300000.0,
+      "ownership_pct": 100.0,
+      "zip": "28896"
+    },
+    {
+      "asset_name": "Harbor Port Center",
+      "asset_type": "industrial",
+      "address": "200 Harbor Road",
+      "city": "Norfolk",
+      "state": "VA",
+      "size_sqft": 732000.0,
+      "value_usd": 28400000.0,
+      "ownership_pct": 100.0,
+      "zip": "23532"
+    },
+    {
+      "asset_name": "Redwood Port Center",
+      "asset_type": "industrial",
+      "address": "6770 Market Street",
+      "city": "Baltimore",
+      "state": "MD",
+      "size_sqft": 400000.0,
+      "value_usd": 46700000.0,
+      "ownership_pct": 51.0,
+      "zip": "21202"
+    }
+  ],
+  "expected": {
+    "doc_flags": [],
+    "asset_flags": {
+      "Hudson Logistics Center": [
+        "value_jump"
+      ],
+      "Desert Willow Distribution Park": [
+        "resolved_from_prior_report"
+      ]
+    },
+    "review_assets": [
+      "Hudson Logistics Center"
+    ]
+  }
+}

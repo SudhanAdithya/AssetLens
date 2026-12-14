@@ -1,0 +1,157 @@
+{
+  "doc_id": "summit_2026q2",
+  "fund_name": "Summit Peak Multifamily Fund",
+  "report_date": "2026-06-30",
+  "layout": "html_schedule",
+  "file": "summit_2026q2.html",
+  "scanned": false,
+  "suite": "extended",
+  "true_total_value_usd": 850800000.0,
+  "stated_total_value_usd": 850800000.0,
+  "stated_asset_count": 12,
+  "assets": [
+    {
+      "asset_name": "Parkview Residences",
+      "asset_type": "multifamily",
+      "address": "6000 Ocean Avenue",
+      "city": "Boulder",
+      "state": "CO",
+      "size_sqft": 351000.0,
+      "value_usd": 102100000.0,
+      "ownership_pct": 80.0,
+      "zip": "80284"
+    },
+    {
+      "asset_name": "Juniper Residences",
+      "asset_type": "multifamily",
+      "address": "1500 Grand Avenue",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "size_sqft": 147000.0,
+      "value_usd": 64200000.0,
+      "ownership_pct": 100.0,
+      "zip": "80930"
+    },
+    {
+      "asset_name": "Summit Flats",
+      "asset_type": "multifamily",
+      "address": "900 Main Street",
+      "city": "Fort Collins",
+      "state": "CO",
+      "size_sqft": 326000.0,
+      "value_usd": 99300000.0,
+      "ownership_pct": 80.0,
+      "zip": "80189"
+    },
+    {
+      "asset_name": "Parkview Flats",
+      "asset_type": "multifamily",
+      "address": "900 Grand Avenue",
+      "city": "Bend",
+      "state": "OR",
+      "size_sqft": 171000.0,
+      "value_usd": 89100000.0,
+      "ownership_pct": 50.0,
+      "zip": "97854"
+    },
+    {
+      "asset_name": "Union Residences",
+      "asset_type": "multifamily",
+      "address": "5130 Market Street",
+      "city": "Flagstaff",
+      "state": "AZ",
+      "size_sqft": 217000.0,
+      "value_usd": 80000000.0,
+      "ownership_pct": 51.0,
+      "zip": "86697"
+    },
+    {
+      "asset_name": "Keystone Flats",
+      "asset_type": "multifamily",
+      "address": "3600 Harbor Road",
+      "city": "Prescott",
+      "state": "AZ",
+      "size_sqft": 263000.0,
+      "value_usd": 45400000.0,
+      "ownership_pct": 51.0,
+      "zip": "86655"
+    },
+    {
+      "asset_name": "Aspen Flats",
+      "asset_type": "multifamily",
+      "address": "3570 Harbor Road",
+      "city": "Missoula",
+      "state": "MT",
+      "size_sqft": 341000.0,
+      "value_usd": 88000000.0,
+      "ownership_pct": 90.0,
+      "zip": "59736"
+    },
+    {
+      "asset_name": "Willow Commons",
+      "asset_type": "multifamily",
+      "address": "2560 Market Street",
+      "city": "Bozeman",
+      "state": "MT",
+      "size_sqft": 185000.0,
+      "value_usd": 91700000.0,
+      "ownership_pct": 80.0,
+      "zip": "59972"
+    },
+    {
+      "asset_name": "Pelican Commons",
+      "asset_type": "multifamily",
+      "address": "7800 Harbor Road",
+      "city": "Santa Fe",
+      "state": "NM",
+      "size_sqft": 221000.0,
+      "value_usd": 28900000.0,
+      "ownership_pct": 51.0,
+      "zip": "87175"
+    },
+    {
+      "asset_name": "Hudson Flats",
+      "asset_type": "multifamily",
+      "address": "4060 Commerce Street",
+      "city": "Reno",
+      "state": "NV",
+      "size_sqft": 221000.0,
+      "value_usd": 71200000.0,
+      "ownership_pct": 100.0,
+      "zip": "89659"
+    },
+    {
+      "asset_name": "Tidewater Village",
+      "asset_type": "multifamily",
+      "address": "800 Lake Street",
+      "city": "Redding",
+      "state": "CA",
+      "size_sqft": 256000.0,
+      "value_usd": 54400000.0,
+      "ownership_pct": 80.0,
+      "zip": "96541"
+    },
+    {
+      "asset_name": "Keystone Village",
+      "asset_type": "multifamily",
+      "address": "990 Camelback Road",
+      "city": "Chico",
+      "state": "CA",
+      "size_sqft": 348000.0,
+      "value_usd": 36500000.0,
+      "ownership_pct": 100.0,
+      "zip": "96450"
+    }
+  ],
+  "expected": {
+    "doc_flags": [],
+    "asset_flags": {
+      "Parkview Flats": [
+        "ownership_out_of_range"
+      ]
+    },
+    "review_assets": [
+      "Parkview Flats"
+    ]
+  }
+}
